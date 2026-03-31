@@ -1,5 +1,3 @@
-import { YoutubeTranscript } from 'youtube-transcript';
-
 /** Extract the 11-char video ID from any YouTube URL format */
 export function extractVideoId(url: string): string | null {
   const patterns = [
@@ -29,6 +27,8 @@ export function formatTimestamp(seconds: number): string {
 
 /** Fetch and format transcript from YouTube video */
 export async function fetchTranscript(videoId: string): Promise<string> {
+  // Dynamic import to avoid ESM/CJS conflict with youtube-transcript package
+  const { YoutubeTranscript } = await import('youtube-transcript');
   const items = await YoutubeTranscript.fetchTranscript(videoId, {
     lang: 'en',
   });

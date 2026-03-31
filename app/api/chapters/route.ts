@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import { extractVideoId, fetchTranscript } from '@/lib/youtube';
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
 const SYSTEM_PROMPT = `You are a YouTube chapter generator. Given a timestamped video transcript, identify distinct topic segments and produce clean chapter titles.
 
 Return ONLY a valid JSON array — no markdown, no commentary:
@@ -26,6 +24,7 @@ export interface Chapter {
 }
 
 export async function POST(req: NextRequest) {
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   try {
     const body = await req.json();
     const { url, manualTranscript } = body as {
